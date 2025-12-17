@@ -1,0 +1,70 @@
+{%extends 'parent.html'%}
+{%load static%}
+
+{%block body%}
+<div class="row" style="background: linear-gradient(to right, #0f6a03, #0459d1);">
+    <div class="col-md-7 mx-auto p-5">
+        <form action="#" method="post" enctype="multipart/form-data" class="mx-auto p-5 shadow-lg rounded-3 bg-dark" style="box-shadow: 0 0 10px #0dcaf0cc , 0 0 10px #0d5f02d1 !important; background: linear-gradient(to right, #0761ded0, #19ad05de);">
+            {%csrf_token%}
+            <h2 class="text-light text-center my-2 mb-1 fw-bold">Student Registration </h2>
+            <hr class="w-75 text-info mx-auto mt-1 mb-4" style="border:2px solid; opacity:0.60;">
+            <label for="user" class="mb-2 fs-5 fw-bold" style="color:#f69643;">Name : </label>
+            <input type="text" name="username" id="user" class="form-control fw-bold ps-3 rounded-3 mb-2 st" placeholder="Enter your name">
+
+            <label for="fname" class="mb-2 fs-5 fw-bold" style="color:#f69643;">father's Name : </label>
+            <input type="text" name="fname" id="fname" class="form-control fw-bold ps-3 rounded-3 mb-2 st" placeholder="Enter your father's name">
+
+            <label for="mname" class="mb-2 fs-5 fw-bold" style="color:#f69643;">Mother's Name : </label>
+            <input type="text" name="mname" id="mname" class="form-control fw-bold ps-3 rounded-3 mb-2 st" placeholder="Enter your mother's name">
+
+            <label for="phone" class="mb-2 fs-5 fw-bold" style="color:#f69643;">Moblie Number : </label>
+            <input type="tel" name="number" id="phone" class="form-control fw-bold ps-3 rounded-3 mb-2 st" placeholder="Enter your phone no">
+
+            <label for="email" class="mb-2 fs-5 fw-bold" style="color:#f69643;">Email : </label>
+            <input type="email" name="email" id="email" class="form-control fw-bold ps-3 rounded-3 mb-2 st" placeholder="Enter your email">
+
+            <label for="pass" class="mb-2 fs-5 fw-bold" style="color:#f69643;">Password : </label>
+            <input type="password" name="password" id="pass" class="form-control fw-bold ps-3 rounded-3 mb-2 st" placeholder="Enter your password">
+
+            <label class="mb-2 fs-5 fw-bold" style="color:#f69643;">Gender : </label>
+            <br>
+            <input type="radio" name="gender" id="male" value="male" class= form-radio fw-bold ms-5 rounded-3 mb-2 st"> <label class="text-white fw-semibold me-5 pe-3" for="male" >Male</label> 
+            <input type="radio" name="gender" id="user" value="female" class="form-radio fw-bold ms-5 rounded-3 mb-2 st"> <label class="text-white fw-semibold" for="female">Female</label>
+            <br>
+
+            <label for="course" class="mb-2 fs-5 fw-bold" style="color:#f69643;">Course : </label>
+            <select name="course" id="course" class="form-control fw-bold ps-3 rounded-3 mb-2 st">
+                <option value="">--Select Your Course--</option>
+                {%for c in course%}
+                <option value="{{c.course}}">{{c.course}}</option>
+                {%endfor%}
+            </select>
+
+            <label for="branch" class="mb-2 fs-5 fw-bold" style="color:#f69643;">Branch : </label>
+            <select name="branch" id="branch" class="form-control fw-bold ps-3 rounded-3 mb-2 st">
+                <option value="">--Select Your Branch--</option>
+                {%for b in branch%}
+                <option value="{{b.branch}}">{{b.branch}}</option>
+                {%endfor%}
+            </select>
+
+            <label for="session" class="mb-2 fs-5 fw-bold" style="color:#f69643;">Session : </label>
+            <select name="session" id="session" class="form-control fw-bold ps-3 rounded-3 mb-2 st">
+                <option value="">--Select your session--</option>
+                {%for s in session%}
+                <option value="{{s.session}}">{{s.session}}</option>
+                {%endfor%}
+            </select>
+
+            <label for="address" class="mb-2 fs-5 fw-bold" style="color:#f69643;">Address : </label>
+            <textarea name="address" id="address" class="form-control rounded-3 ps-3 mb-2 fw-bold" cols="50" rows="5" placeholder="Enter your address" style="resize:none;"></textarea>
+
+            <label for="file" class="mb-2 fs-5 fw-bold" style="color:#f69643;">Upload Pic : </label>
+            <input type="file" name="picture" id="file"
+                class="form-control fw-bold ps-3 rounded-3 mb-2 st">
+
+            <input type="submit" value="Register" class="btn btn-outline-info form-control rounded-3 my-3 fw-bold">
+        </form>
+    </div>
+</div>
+{%endblock%}

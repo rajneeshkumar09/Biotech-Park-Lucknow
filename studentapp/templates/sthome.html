@@ -1,0 +1,144 @@
+{%extends 'stparent.html'%}
+
+{%block d%}
+:: Home
+{%endblock%}
+
+{%block body%}
+<div class="row">
+    <div class="col-sm-12">
+        <h1 class="text-center mt-2 text-light">
+            <span style="color: gold;">Dashboard</span> Overview
+        </h1>
+    </div>
+</div>
+
+<div class="row p-3 pb-0 g-4">
+    <!-- Student info section -->
+    <div class="col-lg-5 col-md-12 rounded-3 shadow-sm">
+        <!-- Profile card -->
+        <div class="card mb-2 border-0 shadow-sm rounded-3 hover">
+            <div class="row g-0 rounded-3" style="box-shadow: 0 0.125rem 0.45rem rgba(1, 1, 91,5)  !important;">
+                <div class="col-md-4 text-center p-1 my-auto">
+                    <img src="/media/{{stu.picture}}" class="img-fluid rounded-circle border h-75 w-75 shadow-sm"
+                        alt="Student">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h4 class="card-title fw-bold">{{stu.username}}</h4>
+                        <p class="mb-1"><b><i class="fa fa-phone text-primary"></i> Number:</b> {{stu.number}}</p>
+                        <p class="mb-1"><b><i class="fa fa-envelope text-danger"></i> Email:</b> {{stu.email}}</p>
+                        <p class="mb-1"><b><i class="fa fa-venus-mars text-success"></i> Gender:</b> {{stu.gender}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Detail card -->
+        <div class="card mb-2 border-0 shadow-sm rounded-3 hover">
+            <div class="card-body pb-2">
+                <p><b>👨 Father's Name:</b> {{stu.fname}}</p>
+                <p><b>👩 Mother's Name:</b> {{stu.mname}}</p>
+                <p><b>🎓 Course:</b> {{stu.course}}</p>
+                <p><b>📚 Branch:</b> {{stu.branch}}</p>
+                <p><b>📅 Session:</b> {{stu.session}}</p>
+                <p><b>🏠 Address:</b> {{stu.address}}</p>
+                <p><b>🕒 Reg Date:</b> {{stu.regdate}}</p>
+                <!-- <a href="#" class="btn btn-warning btn-sm">
+                    <i class="fa fa-edit"></i> Edit -->
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Stats Section -->
+    <div class="col-lg-7 col-md-12 px-4 pt-3">
+        <div class="row g-4">
+            <!-- Card Item -->
+            <div class="col-md-6">
+                <div
+                    class="stat-card p-4 rounded-4 shadow-lg d-flex align-items-center justify-content-between bg-light hover text-light ">
+                    <div class="icon-circle bg-light text-dark shadow-sm">
+                        <i class="fa fa-book  fs-3"></i>
+                    </div>
+                    <div class="text-end">
+                        <h3 class="mb-0">{{stl}}</h3>
+                        <p class="mb-0">Study Material</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div
+                    class="stat-card p-4 rounded-4 shadow-lg d-flex align-items-center justify-content-between hover text-light">
+                    <div class="icon-circle bg-light text-dark shadow-sm">
+                        <i class="fa fa-newspaper fs-3"></i>
+                    </div>
+                    <div class="text-end">
+                        <h3 class="mb-0">{{nl}}</h3>
+                        <p class="mb-0">News</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div
+                    class="stat-card p-4 rounded-4 shadow-lg d-flex align-items-center justify-content-between hover text-light">
+                    <div class="icon-circle bg-light text-dark shadow-sm">
+                        <i class="fa fa-comments fs-3"></i>
+                    </div>
+                    <div class="text-end">
+                        <h3 class="mb-0">{{fel}}</h3>
+                        <p class="mb-0">Feedbacks</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div
+                    class="stat-card p-4 rounded-4 shadow-lg d-flex align-items-center justify-content-between hover text-light">
+                    <div class="icon-circle bg-light text-dark shadow-sm">
+                        <i class="fa fa-exclamation-circle fs-3"></i>
+                    </div>
+                    <div class="text-end">
+                        <h3 class="mb-0">{{col}}</h3>
+                        <p class="mb-0">Complain</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mx-auto">
+                <div
+                    class="stat-card p-4 rounded-4 shadow-lg d-flex align-items-center justify-content-between hover text-light">
+                    <div class="icon-circle bg-light text-dark shadow-sm">
+                        <i class="fa fa-lightbulb fs-3"></i>
+                    </div>
+                    <div class="text-end">
+                        <h3 class="mb-0">{{sul}}</h3>
+                        <p class="mb-0">Suggestion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+</style>
+{%endblock%}

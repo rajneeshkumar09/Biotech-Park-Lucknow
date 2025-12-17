@@ -1,0 +1,59 @@
+{%extends 'parent.html'%}
+
+{%block slider-heading%}
+
+{%endblock%}
+
+{%block body%}
+<form action="#" method="post">
+    <div class="modal fade show" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+        style="border-radius: 0px !important; display: block;" aria-modal="true" role="dialog">
+        <div class="modal-dialog"
+            style="border-radius: 0px; background-image: linear-gradient(to right,#0459d1,#127905);">
+            <div class="modal-content" style="background-image: linear-gradient(to right,#0459d1,#127905); color:#fff;">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Do You Have Any Query</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                        fdprocessedid="cx873f"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label for="recipient-name" class="col-form-label">Name :</label>
+                        <input type="text" id="recipient-name" class="form-control w-100 rounded-0" name="name"
+                            placeholder="Enter Your Name" style="border: 1px solid #000;">
+                    </div>
+                    <div class="mb-2">
+                        <label for="recipient-mobile" class="col-form-label">Mobile :</label>
+                        <input type="tel" class="form-control w-100 rounded-0" name="mobile" id="recipient-mobile"
+                            placeholder="Enter Your Mobile" style="border: 1px solid #000;">
+                    </div>
+                    <div class="mb-2">
+                        <label for="recipient-email" class="col-form-label">Email :</label>
+                        <input type="email" class="form-control w-100 rounded-0" name="email" id="recipient-email"
+                            placeholder="Enter Your Email" style="border: 1px solid #000;">
+                    </div>
+                    <div class="mb-2">
+                        <label for="recipient-message" class="col-form-label">Message :</label>
+                        <textarea type="text" class="form-control w-100 rounded-0" name="message" id="recipient-message"
+                            placeholder="Enter Your Query" style="border: 1px solid #000;"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <div class="form-check fw-semibold" style="font-size: 0.9rem;">
+                        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                        <label class="form-check-label" for="flexCheckDefault">
+                            Remember Information
+                        </label>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-secondary" style="background-color: #fff; color: #000;"
+                            data-bs-dismiss="modal">Close</button>
+                        <input type="submit" value="Send Message" style="background-color: #fff; color: #000;"
+                            class="btn btn-secondary">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+{%endblock%}

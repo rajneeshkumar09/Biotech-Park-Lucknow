@@ -1,0 +1,78 @@
+{%extends 'adparent.html'%}
+{%block body%}
+<div class="row form-row">
+    <div class="col-md-8 mx-auto pt-3 my-3">
+        <form action="#" method="post" enctype="multipart/form-data" class="w-75 mx-auto shadow-lg rounded-4 py-1 px-5 " style="overflow: hidden;box-shadow: 0 0 10px rgba(13, 202, 240, 0.8) !important">
+            {%csrf_token%}
+            <h1 class="text-light text-center my-2 mb-4 fw-bold">
+                {%if st%}
+                    Update
+                {%else%}
+                    Add
+                {%endif%}
+                <span class="text-info">Study Material</span></h1>
+            <label for="course" class="mb-2 fw-bold text-light fs-5">Select Course : </label>
+            <select name="course" id="course" class="form-control box-bg fw-bold ps-3 rounded-3 mb-2 st">
+                {%if st.course%}
+                    <option value="{{st.course}}">{{st.course}}</option>
+                {%else%}
+                    <option value="">--select Course--</option>
+                {%endif%}
+
+                {%for c in course%}
+                    {%if st.course != c.course%}
+                        <option value="{{c.course}}">{{c.course}}</option>
+                    {%endif%}
+                {%endfor%}
+            </select>
+
+            <label for="brnch" class="mb-2 fw-bold text-light fs-5">Select Branch : </label>
+            <select name="branch" id="brnch" class="form-control box-bg fw-bold ps-3 rounded-3 mb-2 st">
+                {%if st.branch%}
+                    <option value="{{st.branch}}">{{st.branch}}</option>
+                {%else%}
+                    <option value="">--select Course--</option>
+                {%endif%}
+
+                {%for b in branch%}
+                    {%if st.branch != b.branch%}
+                        <option value="{{b.branch}}">{{b.branch}}</option>
+                    {%endif%}
+                {%endfor%}
+            </select>
+
+            <label for="sess" class="mb-2 fs-5 text-white fw-bold">Select Session : </label>
+            <select name="session" id="sess" class="form-control box-bg fw-bold ps-3 rounded-3 mb-2 st">
+                {%if st.session%}
+                    <option value="{{st.session}}">{{st.session}}</option>
+                {%else%}
+                    <option value="">--select Session--</option>
+                {%endif%}
+                {%for s in session%}
+                    {%if st.session != s.session%}
+                        <option value="{{s.session}}">{{s.session}}</option>
+                    {%endif%}
+                {%endfor%}
+            </select>
+
+            <label for="course" class="mb-2 fs-5 text-white fw-bold">Enter Subject Name : </label>
+            <input type="text" name="subject" id="course" value="{{st.subject}}" class="form-control box-bg fw-bold ps-3 rounded-3 mb-2 st" placeholder="Subject Name">
+
+            <label for="file" class="mb-2 fs-5 text-white fw-bold">Enter File Name : </label>
+            <input type="text" name="file-name" id="file" value="{{st.fileName}}" class="form-control box-bg fw-bold ps-3 rounded-3 mb-2 st" placeholder="File Name">
+
+            <label for="files" class="mb-2 text-white fs-5 fw-bold">Upload File : </label>
+            <input type="file" name="file"  id="files" class="form-control box-bg fw-bold ps-3 rounded-3 mb-2 st">
+            {%if st.file%}
+                <small class="text-white text-center">If you want to change file then only upload otherwise leave it</small>
+            {%endif%}
+
+            {%if st%}
+                <input type="submit" value="Update Study Material" class="btn btn-outline-info form-control rounded-3 my-3 fw-bold">
+            {%else%}
+                <input type="submit" value="Add Study Material" class="btn btn-outline-info form-control rounded-3 my-3 fw-bold">
+            {%endif%}
+        </form>
+    </div>
+</div>
+{%endblock%}

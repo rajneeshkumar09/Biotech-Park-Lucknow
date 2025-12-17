@@ -1,0 +1,75 @@
+{%extends 'adparent.html'%}
+{%block d%}
+:: Home
+{%endblock%}
+
+{%block body%}
+<div class="row bg-dark form-row">
+    <div class="col-md-11 text-center mx-auto mt-2 px-0">
+        <h1 class="text-center mb-2 text-white">
+            <span class="text-info ms-5 ">Dashboard </span> Overview
+        </h1>
+    </div>
+</div>
+<div class="row bg-dark px-3">
+    <div class="col-md-11 mx-auto shadow-lg rounded-4 p-5 mx-5 mt-3"
+        style="overflow: auto; overflow: hidden;box-shadow: 0 0 10px rgba(13, 202, 240, 0.8) !important">
+        <!-- {%csrf_token%} -->
+        <div class="row mx-auto mb-3 ">
+            <div
+                class="col-md-5 p-4 pe-0 rounded-4 mx-auto text-light shadow-md hover d-flex justify-content-around border">
+                <i class="fa fa-book fa-bounce fs-3 my-auto"></i>
+                <div class="my-auto mx-auto">
+                    <h4 class="text-center">{{stl}}</h4>
+                    <h4>Study Material</h4>
+                </div>
+            </div>
+            <div
+                class="col-md-5 p-4 pe-0 rounded-4 mx-auto text-light shadow-md hover bg-dark d-flex justify-content-around border">
+                <i class="fa fa-user fa-fade fs-3 my-auto"></i>
+                <div class="my-auto mx-auto">
+                    <h4 class="text-center">{{stul}}</h4>
+                    <h4>Student</h4>
+                </div>
+            </div>
+        </div>
+        <div class="row mx-auto mb-3 ">
+            <div
+                class="col-md-5 p-4 pe-0 rounded-4 mx-auto text-light shadow-md hover bg-dark d-flex justify-content-around border">
+                <i class="fa fa-newspaper fa-fade fs-3 my-auto"></i>
+                <div class="my-auto mx-auto">
+                    <h4 class="text-center">{{nsl}}</h4>
+                    <h4>News</h4>
+                </div>
+            </div>
+            <div
+                class="col-md-5 p-4 pe-0 rounded-4 mx-auto text-light shadow-md hover bg-dark d-flex justify-content-around border">
+                <i class="fa fa-message fa-bounce fs-3 my-auto"></i>
+                <div class="my-auto mx-auto">
+                    <h4 class="text-center">{{fel}}</h4>
+                    <h4>Feedback</h4>
+                </div>
+            </div>
+        </div>
+        <div class="row mx-auto mb-3 ">
+            <div
+                class="col-md-5 p-4 pe-0 rounded-4 mx-auto text-light shadow-md hover bg-dark d-flex justify-content-around border">
+                <i class="fa fa-message fa-bounce fs-3 my-auto"></i>
+                <div class="my-auto mx-auto">
+                    <h4 class="text-center">{{stl}}</h4>
+                    <h4>Complain</h4>
+                </div>
+            </div>
+            <div
+                class="col-md-5 p-4 pe-0 rounded-4 mx-auto text-light shadow-md hover bg-dark d-flex justify-content-around border">
+                <i class="fa fa-message fa-fade fs-3 my-auto"></i>
+                <div class="my-auto mx-auto">
+                    <h4 class="text-center">{{stl}}</h4>
+                    <h4>Suggestion</h4>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{%endblock%}

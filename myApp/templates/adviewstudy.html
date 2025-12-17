@@ -1,0 +1,53 @@
+{%extends 'adparent.html'%}
+{%block b%}
+:: View Study
+{%endblock%}
+
+{%block body%}
+<div class="row my-5 pt-4 view-table">
+    <div class="col-md-10 p-5 mx-auto bg-light rounded-3 table-responsive shadow-lg" style="box-shadow: 0 0 10px rgba(13, 202, 240, 0.8) !important">
+        <h3 class="text-dark mb-4 fw-bold"><i class="fa fa-newspaper text-info me-2 fa-bounce"></i> View Study Material
+        </h3>
+        <table class="table table-hover align-middle text-centee shadow-sm rounded-3 overflow-hidden">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th scope="col">S.No </th>
+                    <th scope="col">Course </th>
+                    <th scope="col">Branch </th>
+                    <th scope="col">Session </th>
+                    <th scope="col">Subject </th>
+                    <th scope="col">File </th>
+                    <th scope="col" colspan="3">Actions </th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for i in st%}
+                <tr class="align-middel fw-semibold">
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.course}}</td>
+                    <td>{{i.branch}}</td>
+                    <td>{{i.session}}</td>
+                    <td>{{i.subject}}</td>
+                    <td>{{i.fileName}}</td>
+                    <td>
+                        <a href="/media/{{i.file}}" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="fa fa-eye"></i>
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{%url 'myApp:editstudy' i.id%}" class="btn btn-sm btn-outline-warning shadow-sm">
+                            <i class="fa fa-edit"></i>
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{%url 'myApp:trashstudy' i.id%}" class="btn btn-sm btn-outline-danger shadow-sm">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+    </div>
+</div>
+{%endblock%}

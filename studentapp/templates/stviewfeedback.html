@@ -1,0 +1,39 @@
+{%extends 'stparent.html'%}
+
+{%block d%}
+:: View Feedback
+{%endblock%}
+
+{%block body%}
+<!-- <h1 class="text-white">View Feedback</h1> -->
+<h2 class="text-white my-2 mt-4 fw-bold text-center"><i class="fa-solid fa-eye fa-fade text-warning me-2"></i> View <span class="text-warning">Feedback</span></h2>
+<div class="row my-4 view-table">
+    <div class="col-md-10 p-5 mx-auto bg-light rounded-3 table-responsive shadow-lg">
+        <table class="table table-hover align-middle text-center shadow-sm rounded-3 overflow-hidden">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Sno.</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Feedback Type</th>
+                    <!-- <th scope="col">Action</th> -->
+                </tr>
+            </thead>
+            <tbody>
+                {%for f in feedbacks%}
+                <tr class="align-middle">
+                    <td class="fw-semibold">{{forloop.counter}}</td>
+                    <td class="fw-bold">{{f.title}}</td>
+                    <td>{{f.desc}}</td>
+                    <td>{{f.feedtype}}</td>
+                    <!-- <td><a href="{%url 'studentapp:sttrashfeedback' f.id%}"
+                            class="btn fw-semibold btn-outline-danger btn-sm shadow-sm"><i
+                                class="fa fa-trash"></i>Delete</a>
+                    </td> -->
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+    </div>
+</div>
+{%endblock%}

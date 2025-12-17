@@ -1,0 +1,54 @@
+{%extends 'adparent.html'%}
+
+{%block b%}
+    :: View Student
+{%endblock%}
+
+{%block body%}
+<div class="row my-5 pt-4 view-table">
+    <div class="col-md-11 p-5 mx-auto bg-light rounded-3 table-responsive shadow-lg" style="box-shadow: 0 0 10px rgba(13, 202, 240, 0.8) !important">
+        <h2 class="text-dark mb-4 fw-bold"><i class="fa fa-newspaper text-info me-2 fa-bounce"></i> View Student
+        </h2>
+        <table class="table table-hover align-middle text-centee shadow-sm rounded-3 overflow-hidden w-100">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th scope="col">S.No </th>
+                    <th scope="col">Course </th>
+                    <th scope="col">Branch </th>
+                    <th scope="col">Session </th>
+                    <th scope="col">Name </th>
+                    <th scope="col">F'Name </th>
+                    <th scope="col">M'Name </th>
+                    <th scope="col">Phone </th>
+                    <th scope="col">Email </th>
+                    <th scope="col">Gender </th>
+                    <th scope="col" >Address </th>
+                    <th scope="col">Action </th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for i in stu%}
+                <tr class="align-middel fw-semibold">
+                    <td>{{forloop.counter}}</td>
+                    <td class="pe-4">{{i.course}}</td>
+                    <td>{{i.branch}}</td>
+                    <td>{{i.session}}</td>
+                    <td>{{i.username}}</td>
+                    <td>{{i.fname}}</td>
+                    <td>{{i.mname}}</td>
+                    <td>{{i.number}}</td>
+                    <td>{{i.email}}</td>
+                    <td>{{i.gender}}</td>
+                    <td>{{i.address}}</td>
+                    <td>
+                        <a href="/media/student/{{i.file}}" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="fa fa-eye"></i>View
+                        </a>
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+    </div>
+</div>
+{%endblock%}

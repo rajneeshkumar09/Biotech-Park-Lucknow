@@ -1,0 +1,39 @@
+{%extends 'adparent.html'%}
+{%block body%}
+<div class="row form-row my-5 pb-1" style="overflow: hidden;">
+    <div class="col-md-8 mx-auto my-5">
+        <form action="#" method="post" class="w-75 mx-auto shadow-lg rounded-4 py-5 px-5 my-5" style="box-shadow: 0 0 10px rgba(13, 202, 240, 0.8) !important">
+            {%csrf_token%}
+            <h1 class="text-light text-center fw-bold mb-4">Add <span class="text-info">Branch</span></h1>
+            <label for="branh" class="mb-2 fw-bold text-light fs-5">Enter Branch Name :</label>
+            <input type="text" name="branch" id="branh" value="{{b.branch}}" class="form-control rounded-3 ps-3 mb-2 fw-bold st" placeholder="Branch Name">
+            <input type="submit" value="Add Course" class="btn btn-outline-info form-control rounded-3 my-3 fw-bold">
+        </form>
+    </div>
+</div>
+
+<div class="row my-5 view-table">
+    <div class="col-md-8 p-5 mx-auto bg-light rounded-3 table-responsive shadow-lg">
+        <h3 class="text-dark mb-4 fw-bold"><i class="fa-solid fa-code-branch fa-fade text-info me-1"></i>View Branch</h3>
+        <table class="table tabel-hover align-middle text-center shadow-sm rounded-3 overflow-hidden">
+            <thead class="table-dark">
+            <tr>
+                <th scope="col">Sno.</th>
+                <th scope="col">Course</th>
+                <th scope="col" colspan="2">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {%for i in branches%}
+            <tr class="align-middle">
+                <td class="fw-semibold">{{forloop.counter}}</td>
+                <td class="fw-bold">{{i.branch}}</td>
+                <td><a href="{%url 'myApp:editbranch' i.id%}" class="btn fw-semibold shadow-sm btn-outline-warning btn-sm"><i class="fa fa-edit"></i>Edit</a></td>
+                <td><a href="{%url 'myApp:trashbranch' i.id%}" class="btn fw-semibold shadow-sm btn-outline-danger btn-sm"><i class="fa fa-trash"></i>Delete</a></td>
+            </tr>
+            {%endfor%}
+            </tbody>
+        </table>
+    </div>
+</div>
+{%endblock%}

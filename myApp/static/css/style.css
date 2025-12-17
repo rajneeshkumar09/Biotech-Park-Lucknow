@@ -1,0 +1,59 @@
+.hover:hover {
+    color: #0dcaf0 !important;
+    border: 1px solid #0dcaf0;
+    background-color: #212529 !important;
+    box-shadow: 0 0.125rem 0.25rem rgba(13, 202, 240, 5) !important;
+}
+
+.st:focus, textarea:focus {
+    border: 1px solid #0dcaf0 !important;
+    box-shadow: 0 0 10px rgba(13, 202, 240, 0.8) !important;
+    background-color: #1c1f23 !important;
+    color: #f8f9fa !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(13, 202, 240, 0.3) !important;
+    transform: scale(1.01);
+    transition: 0.2 ease-in-out;
+}
+
+.table{
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.side-navbar ul {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.h-90 {
+    height: 95% !important;
+}
+
+
+/* .break {
+    word-wrap: break-word;
+} */
+
+/* .navLinks {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    margin-right: 10px;
+    padding: 5px;
+} */
+
+
+/* img {
+    height: 400px;
+    width: 600px;
+} */
+
+/* .box-image {
+    background-image: linear-gradient(to right, red, whitesmoke, yellow), url("../img/clean.jpg");
+    background-size: cover;
+    width: 800px;
+    height: 400px;
+} */

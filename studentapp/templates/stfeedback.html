@@ -1,0 +1,38 @@
+{%extends 'stparent.html'%}
+
+{%block d%}
+:: Submit Feedback
+{%endblock%}
+
+{%block body%}
+<!-- <div class="row">
+    <div class="col-sm-12">
+        <h1 class="text-center mt-2 text-warning">Feedback</h1>
+    </div>
+</div> -->
+<div class="row form-row my-4">
+    <div class="col-md-8 mx-auto pt-3 my-3">
+        <form action="#" method="post" enctype="multipart/form-data" class="w-75 mx-auto shadow-lg rounded-4 py-1 px-5 "
+            style="overflow: hidden;box-shadow: 0 0 20px gold !important">
+            {%csrf_token%}
+            <h2 class="text-light text-center my-2 mb-1 fw-bold">Submit <span style="color:gold;">Feedback</span></h2>
+            <hr class="border border-2 w-75 mx-auto mt-2">
+            <label for="feed" class="mb-2 fw-bold fs-5" style="color: #f2b53b;">Feedback Type : </label>
+            <select name="feedtype" id="feed" class="form-control box-bg fw-bold ps-3 rounded-3 mb-2">
+                <option value="">--Select Feedback Type--</option>
+                <option value="Feedback">Feedback</option>
+                <option value="Complaint">Complaint</option>
+                <option value="Suggestion">Suggestion</option>
+            </select>
+            <label for="title" class="mb-2 fs-5 fw-bold" style="color: #f2b53b;">Title : </label>
+            <input type="text" name="title" value="{{feedbacks.title}}" id="title"
+                class="form-control box-bg fw-bold ps-3 rounded-3 mb-2 st" placeholder="Enter Title">
+            <label for="desc" class="fw-bold mb-2 fs-5" style="color: #f2b53b;">Description : </label>
+            <textarea name="desc" id="desc" class="form-control rounded-3 ps-3 mb-2 fw-bold" cols="50" rows="4"
+                placeholder="Enter Description" style="resize:none;">{{feedbacks.desc}}</textarea>
+            <input type="submit" value="Submit Feedback"
+                class="btn btn-outline-warning form-control rounded-3 my-3 fw-bold">
+        </form>
+    </div>
+</div>
+{%endblock%}

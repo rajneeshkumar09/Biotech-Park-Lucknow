@@ -1,0 +1,44 @@
+{%extends 'stparent.html'%}
+
+{%block d%}
+    :: Study
+{%endblock%}
+
+{%block body%}
+<h3 class="text-white text-center my-2 mt-4 fw-bold"><i class="fa-solid fa-eye fa-fade text-warning me-2"></i> View <span class="text-warning">Study Material</span> </h3>
+<div class="row my-4 view-table">
+    <div class="col-md-10 p-5 mx-auto bg-light rounded-3 table-responsive shadow-lg"
+        style="box-shadow: 0 0 10px rgba(13, 202, 240, 0.8) !important">
+        <table class="table table-hover align-middle text-centee shadow-sm rounded-3 overflow-hidden">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th scope="col">S.No </th>
+                    <th scope="col">Course </th>
+                    <th scope="col">Branch </th>
+                    <th scope="col">Session </th>
+                    <th scope="col">Subject </th>
+                    <th scope="col">File </th>
+                    <th scope="col">Action </th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for i in st%}
+                <tr class="align-middel fw-semibold">
+                    <td  class="text-center">{{forloop.counter}}</td>
+                    <td>{{i.course}}</td>
+                    <td>{{i.branch}}</td>
+                    <td>{{i.session}}</td>
+                    <td>{{i.subject}}</td>
+                    <td>{{i.fileName}}</td>
+                    <td>
+                        <a href="/media/{{i.file}}" target="_blank" class="btn btn-sm btn-primary">
+                            <i class="fa fa-eye"></i>
+                        </a>
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+    </div>
+</div>
+{%endblock%}

@@ -1,0 +1,52 @@
+{%extends 'adparent.html'%}
+{%block body%}
+<div class="row form-row my-5 pb-1" style="overflow: hidden;">
+    <div class="col-md-8 mx-auto my-5">
+        <form action="#" method="POST" class="w-75 mx-auto shadow-lg rounded-4 py-4 px-5"
+            style="box-shadow: 0 0 10px rgba(13, 202, 240, 0.8) !important">
+            {%csrf_token%}
+            <h1 class="text-light text-center fw-bold">Add <span class="text-info">News</span></h1>
+            <label for="" class="mb-2 fw-bold text-light fs-5">Enter Title :</label>
+            <input type="text" name="title" value="{{td.title}}" class="form-control rounded-3 ps-3 mb-2 fw-bold st"
+                placeholder="Title">
+            <label for="" class="fw-bold mb-2 text-light fs-5">Enter Description : </label>
+            <textarea name="desc" class="form-control rounded-3 ps-3 mb-2 fw-bold" cols="50" rows="4"
+                placeholder="Description" style="resize:none;">{{td.desc}}</textarea>
+            <input type="submit" value="Add News" class="btn btn-outline-info form-control rounded-3 my-3 fw-bold">
+        </form>
+    </div>
+</div>
+
+<!-- View News Table -->
+<div class="row my-5 view-table">
+    <div class="col-md-8 p-5 mx-auto bg-light rounded-3 table-responsive shadow-lg">
+        <h3 class="text-dark mb-4 fw-bold"><i class="fa fa-newspaper text-info me-2 fa-bounce"></i> View News</h3>
+        <table class="table table-hover align-middle text-center shadow-sm rounded-3 overflow-hidden">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Sno.</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col" colspan="2">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for i in news%}
+                <tr class="align-middle">
+                    <td class="fw-semibold">{{forloop.counter}}</td>
+                    <td class="fw-bold">{{i.title}}</td>
+                    <td>{{i.desc}}</td>
+                    <td><a href="{%url 'myApp:editnews' i.id%}"
+                            class="btn fw-semibold btn-outline-warning btn-sm shadow-sm"><i
+                                class="fa fa-edit"></i>Edit</a></td>
+                    <td><a href="{%url 'myApp:trashnews' i.id%}"
+                            class="btn fw-semibold btn-outline-danger btn-sm shadow-sm"><i
+                                class="fa fa-trash"></i>Delete</a>
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+    </div>
+</div>
+{%endblock%}

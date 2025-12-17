@@ -1,0 +1,58 @@
+{%extends 'parent.html'%}
+{%load static%}
+
+{%block slider-heading%}
+<h2 class="fservice text-center fw-bold text-white fs-1"> Scientific Staff </h2>
+{%endblock%}
+
+{%block body%}
+<!-- scientific staff content start -->
+<div class="row">
+    <div class="container mt-5">
+        <!-- <div class="row shadow p-3 mx-5"></div> -->
+        <div class="row row-cols-1 row-cols-md-4 g-4 p-3 shadow mx-4">
+            <div class="col mb-4">
+                <div class="card shadow h-100 p-3 rounded-0">
+                    <img src="{%static 'img/smishra1.j'%}pg" class="card-img-top rounded-0 staff-image">
+                    <div class="card-body text-center mt-2">
+                        <h5 class="card-title">Dr. Shashank Mishra</h5>
+                        <hr>
+                        <p class="card-text">Central Instrumentation Facility</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col mb-4">
+                <div class="card shadow h-100 p-3 rounded-0">
+                    <img src="{%static 'img/deepika.pn'%}g" class="card-img-top rounded-0 staff-image">
+                    <div class="card-body text-center mt-2">
+                        <h5 class="card-title">Dr. Deepika Yadav</h5>
+                        <hr>
+                        <p class="card-text">Bioinformatics</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col mb-4">
+                <div class="card h-100 p-3 rounded-0">
+                    <img src="{%static 'img/women2.png'%}" class="card-img-top rounded-0 staff-image" alt="...">
+                    <div class="card-body text-center mt-2">
+                        <h5 class="card-title">Dr. Shakti Mehrotra</h5>
+                        <hr>
+                        <p class="card-text">Molecular Biology and Plant Tissue Culture</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col mb-4">
+                <div class="card h-100 rounded-0 p-3">
+                    <img src="{%static 'img/women2.png'%}" class="card-img-top staff-image rounded-0">
+                    <div class="card-body text-center mt-2">
+                        <h5 class="card-title">Dr. Vineeta Singh</h5>
+                        <hr>
+                        <p class="card-text">Microbiology and Industrial Biotechnology</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- scientific Staff content end -->
+{%endblock%}

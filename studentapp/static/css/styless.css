@@ -1,0 +1,93 @@
+.hover {
+    background-color: whitesmoke !important;
+    color: rgb(1, 1, 91) !important;
+}
+
+.hover:hover {
+    color: gold !important;
+    border: 1px solid gold;
+    background-color: rgb(1, 1, 91) !important;
+    box-shadow: 0 0.125rem 0.25rem rgba(255, 215, 0, 5) !important;
+    transform: scale(1.01);
+    transition: 0.2 ease-in-out;
+}
+
+.st:focus,
+textarea:focus,
+select:focus {
+    border: 1px solid #0dcaf0 !important;
+    box-shadow: 0 0 10px rgba(13, 202, 240, 0.8) !important;
+    background-color: #1c1f23 !important;
+    color: #f8f9fa !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(19, 244, 211, 0.884) !important;
+    transform: scale(1.01);
+    transition: 0.2 ease-in-out;
+}
+
+.table {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.side-navbar {
+    background-color: #6f00ffe2;
+}
+
+.side-navbar ul {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.navbar {
+    height: 8vh;
+    background-color: #3b0270;
+}
+
+.dash {
+    background-color: #55069fef;
+    overflow: auto;
+    height: 88vh;
+}
+
+
+/* .stat-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+} */
+
+/* .form-row {
+    background-color: #8a2be2 ;
+    color: white;
+} */
+
+/* .form-row label {
+    color: white;
+    font-size: 1.2rem;
+} */
+
+/* .form-row input[type="text"], .form-row textarea, .form-row textarea:focus, .box-bg {
+    background-color: #eaeaea;
+    font-size: 1.09rem;
+} */
+
+/* .box-bg .option {
+    background-color: #f7ecd6;
+    color: #000;
+} */

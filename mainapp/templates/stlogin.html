@@ -1,0 +1,22 @@
+{%extends 'parent.html'%}
+
+{%block body%}
+<div class="row form-row bg-dark" style="overflow: hidden; background: linear-gradient(to right, #0f6a03, #0459d1);">
+    <div class="col-md-8 mx-auto py-5 my-5">
+        <form action="#" method="POST" class="w-75 mx-auto shadow-lg rounded-4 py-4 px-5 bg-dark"
+            style="box-shadow: 0 0 10px #0dcaf0cc ,
+            0 0 10px #0d5f02d1 !important; background: linear-gradient(to right, #0761de, #19ad05);">
+            {%csrf_token%}
+            <h3 class="text-light text-center fw-bold">Student <span class="text-info">Login</span></h3>
+            <label for="" class="mb-2 fw-bold text-light fs-5">Email :</label>
+            <input type="email" name="email" value="" class="form-control rounded-3 ps-3 mb-2 fw-bold st"
+                placeholder="Enter your email">
+            <label for="" class="fw-bold mb-2 text-light fs-5">Password : </label>
+            <input type="password" name="password" value="" class="form-control rounded-3 ps-3 mb-2 fw-bold st"
+                placeholder="Enter your password">
+
+            <input type="submit" value="Login" class="btn btn-outline-info form-control rounded-3 my-3 fw-bold">
+        </form>
+    </div>
+</div>
+{%endblock%}

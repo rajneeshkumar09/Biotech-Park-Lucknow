@@ -1,0 +1,32 @@
+{%extends 'stparent.html'%}
+
+{%block d%}
+    :: News
+{%endblock%}
+
+{%block body%}
+<!-- <h1 class="text-white">News</h1> -->
+<h3 class="text-white text-center my-2 mt-4 fw-bold"><i class="fa fa-newspaper text-warning me-2 fa-bounce"></i> View <span class="text-warning">News</span></h3>
+<div class="row my-4 view-table">
+    <div class="col-md-8 p-5 mx-auto bg-light rounded-3 table-responsive shadow-lg">
+        <table class="table table-hover align-middle text-center shadow-sm rounded-3 overflow-hidden">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Sno.</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for i in news%}
+                <tr class="align-middle">
+                    <td class="fw-semibold">{{forloop.counter}}</td>
+                    <td class="fw-bold text-start ps-5">{{i.title}}</td>
+                    <td class="text-start ps-5">{{i.desc}}</td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+    </div>
+</div>
+{%endblock%}
